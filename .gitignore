@@ -1,0 +1,11 @@
+
+
+# Docker
+*.log
+
+# Postgres data
+pgdata/
+*.sql
+
+# OS
+.DS_Store

@@ -1,0 +1,27 @@
+
+
+version: "3"
+services:
+
+  postgres-primary:
+    image: postgres:15
+    container_name: postgres_primary
+    environment:
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    networks:
+      - db-network
+
+  postgres-replica:
+    image: postgres:15
+    container_name: postgres_replica
+    environment:
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5433:5432"
+    networks:
+      - db-network
+
+networks:
+  db-network:
